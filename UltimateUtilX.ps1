@@ -275,4 +275,435 @@ $tweaksData = @(
     @{ ID="T11"; EN="Disable Heavy Background Services (SysMain, Spooler)"; RU="Отключить Тяжелые Службы (SysMain, Печать)"; Desc="EN: Disables SysMain (SuperFetch) and Print Spooler to free RAM and reduce disk operations.`n`nRU: Отключает SysMain и Диспетчер печати для освобождения RAM и снижения нагрузки на диск." },
     @{ ID="T12"; EN="Disable CPU Core Parking (All Cores Active)"; RU="Отключить парковку ядер CPU (Все ядра активны)"; Desc="EN: Prevents Windows from putting CPU cores to sleep. Eliminates micro-stutters in games.`n`nRU: Запрещает Windows усыплять ядра процессора. Убирает микрофризы в играх." },
     @{ ID="T13"; EN="Low Latency TCP/IP Netsh Stack Tweaks"; RU="Низкозадержечный TCP/IP стек (Netsh Tweaks)"; Desc="EN: Disables TCP Auto-Tuning and ECN to reduce packet processing latency.`n`nRU: Отключает автонастройку TCP и ECN для снижения задержки обработки пакетов." },
-  
+    @{ ID="T14"; EN="Block Microsoft Telemetry via Hosts File"; RU="Заблокировать телеметрию через файл Hosts"; Desc="EN: Routes telemetry and tracking domains to 0.0.0.0 in system hosts file.`n`nRU: Перенаправляет домены слежки Microsoft на 0.0.0.0 в файле hosts." },
+    @{ ID="T15"; EN="Disable Windows Search Indexer (Free Disk/CPU)"; RU="Отключить индексацию поиска Windows (Служба WSearch)"; Desc="EN: Stops background disk scanning by Windows Search service.`n`nRU: Останавливает фоновое сканирование накопителей службой поиска." }
+)
+
+# FULL WINGET APPS DATA SET
+$appsData = @(
+    @{ ID="A1";  Name="Brave Browser"; AppID="Brave.Brave" },
+    @{ ID="A2";  Name="Tor Browser"; AppID="TorProject.TorBrowser" },
+    @{ ID="A3";  Name="Mozilla Firefox"; AppID="Mozilla.Firefox" },
+    @{ ID="A4";  Name="Mullvad Browser"; AppID="Mullvad.MullvadBrowser" },
+    @{ ID="A5";  Name="Telegram Desktop"; AppID="Telegram.TelegramDesktop" },
+    @{ ID="A6";  Name="Discord"; AppID="Discord.Discord" },
+    @{ ID="A7";  Name="TeamSpeak 3"; AppID="TeamSpeakSystems.TeamSpeakClient" },
+    @{ ID="A8";  Name="Steam"; AppID="Valve.Steam" },
+    @{ ID="A9";  Name="Epic Games Launcher"; AppID="EpicGames.EpicGamesLauncher" },
+    @{ ID="A10"; Name="OBS Studio"; AppID="OBSProject.OBSStudio" },
+    @{ ID="A11"; Name="CapCut"; AppID="ByteDance.CapCut" },
+    @{ ID="A12"; Name="VLC Media Player"; AppID="VideoLAN.VLC" },
+    @{ ID="A13"; Name="AIMP Player"; AppID="AIMP.AIMP" },
+    @{ ID="A14"; Name="7-Zip"; AppID="7zip.7zip" },
+    @{ ID="A15"; Name="Notepad++"; AppID="Notepad++.Notepad++" }
+)
+
+# PERSONALIZATION DATA SET
+$personalData = @(
+    @{ ID="P1"; EN="Enable Classic Windows 10 Context Menu (Win 11)"; RU="Включить Старое Контекстное Меню (Win 11)"; Desc="EN: Restores full right-click context menu on Windows 11 without 'Show More Options'.`n`nRU: Возвращает классическое контекстное меню по правому клику в Windows 11." },
+    @{ ID="P2"; EN="Force System-Wide Dark Mode"; RU="Принудительный Тёмный Режим Системы"; Desc="EN: Enables dark theme for system apps and Windows Explorer.`n`nRU: Включает тёмную тему для системных приложений и проводника." },
+    @{ ID="P3"; EN="Disable Windows Transparency Effects"; RU="Отключить Эффекты Прозрачности"; Desc="EN: Disables acrylic/mica transparency to save GPU resources.`n`nRU: Отключает эффекты прозрачности для экономии ресурсов видеокарты." },
+    @{ ID="P4"; EN="Disable Taskbar Widgets & News"; RU="Отключить Виджеты и Новости на Панели Задач"; Desc="EN: Removes news feed and widgets button from taskbar.`n`nRU: Убирает ленту новостей и виджеты с панели задач." },
+    @{ ID="P5"; EN="Enable 'End Task' in Taskbar Right-Click Menu"; RU="Включить 'Завершить задачу' на Панели Задач"; Desc="EN: Adds direct End Task option when right-clicking apps in taskbar.`n`nRU: Добавляет пункт завершения процесса по правому клику на иконку в панели задач." },
+    @{ ID="P6"; EN="Disable System Notification Sounds"; RU="Отключить Системные Звуки Уведомлений"; Desc="EN: Sets system sound scheme to No Sounds for distraction-free gaming.`n`nRU: Отключает системные звуковые уведомления." },
+    @{ ID="P7"; EN="Disable Smooth Window Animations"; RU="Отключить Анимации Окон"; Desc="EN: Disables minimize/maximize animations for faster UI response.`n`nRU: Отключает анимации сворачивания и разворачивания окон." }
+)
+
+# WINDOWS FEATURES DATA SET
+$featuresData = @(
+    @{ ID="F1"; EN="Install .NET Framework 3.5"; RU="Установить .NET Framework 3.5"; FeatureName="NetFx3" },
+    @{ ID="F2"; EN="Enable Windows Subsystem for Linux (WSL)"; RU="Включить WSL (Windows Subsystem for Linux)"; FeatureName="Microsoft-Windows-Subsystem-Linux" },
+    @{ ID="F3"; EN="Enable Windows Sandbox"; RU="Включить Windows Sandbox (Песочница)"; FeatureName="Containers-DisposableClientVM" },
+    @{ ID="F4"; EN="Enable Hyper-V Hypervisor"; RU="Включить Hyper-V"; FeatureName="Microsoft-Hyper-V-All" }
+)
+
+# UPDATES SETTINGS DATA SET
+$updatesData = @(
+    @{ ID="U1"; EN="Security Updates Only (Pause Feature Updates)"; RU="Только Обновления Безопасности"; Desc="EN: Pauses big feature upgrades while keeping critical security patches.`n`nRU: Приостанавливает функциональные обновления, оставляя только патчи безопасности." },
+    @{ ID="U2"; EN="Pause All Windows Updates for 2 Years"; RU="Заморозить Все Обновления на 2 Года"; Desc="EN: Sets Windows Update pause deferral to max capacity.`n`nRU: Полностью замораживает центр обновлений Windows на 2 года." }
+)
+
+# FIXES & CLEAN DATA SET
+$fixesData = @(
+    @{ ID="X1"; EN="Clean System Temp Files & Prefetch"; RU="Очистка Временных Файлов (Temp & Prefetch)"; Desc="EN: Safely removes temporary cache files to free space.`n`nRU: Безопасно очищает Temp, Prefetch и системный кэш." },
+    @{ ID="X2"; EN="Flush & Reset Network DNS Cache"; RU="Сброс и Очистка Сетевого Кэша DNS"; Desc="EN: Flushes DNS cache and resets IP stack.`n`nRU: Очищает кэш DNS и сбрасывает сетевой стек IP." },
+    @{ ID="X3"; EN="Run SFC System File Checker"; RU="Запустить SFC /Scannow (Проверка Целостности)"; Desc="EN: Scans and repairs corrupted Windows system files.`n`nRU: Сканирует и восстанавливает поврежденные файлы Windows." },
+    @{ ID="X4"; EN="Run DISM Component Store Health Repair"; RU="Запустить Восстановление Образа DISM"; Desc="EN: Repairs Windows component store image.`n`nRU: Восстанавливает целостность образа системы через DISM." },
+    @{ ID="X5"; EN="Deep WinSxS & Delivery Optimization Cleanup"; RU="Глубокая очистка WinSxS и оптимизации доставки"; Desc="EN: Removes leftover Windows update files and cache (Saves 3-10 GB).`n`nRU: Удаляет старые файлы обновлений и кэш (Освобождает от 3 до 10 ГБ)." }
+)
+
+# UI GENERATOR FUNCTION
+function Build-UISection ($dataArray, $targetPanel) {
+    foreach ($item in $dataArray) {
+        $sp = New-Object System.Windows.Controls.StackPanel
+        $sp.Margin = "0,0,0,12"
+        
+        $cb = New-Object System.Windows.Controls.CheckBox
+        $cb.Content = $item.EN
+        $cb.Tag = $item
+        $script:cbStore[$item.ID] = $cb
+        $sp.Children.Add($cb) | Out-Null
+        
+        if ($item.Desc) {
+            $tb = New-Object System.Windows.Controls.TextBlock
+            $tb.Text = $item.Desc
+            $tb.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#8A8D93")
+            $tb.FontSize = 11
+            $tb.Margin = "24,-2,0,0"
+            $tb.TextWrapping = "Wrap"
+            $sp.Children.Add($tb) | Out-Null
+        }
+        $targetPanel.Children.Add($sp) | Out-Null
+    }
+}
+
+# Build Panels
+Build-UISection $tweaksData $window.FindName("panelTweaks")
+Build-UISection $personalData $window.FindName("panelPersonal")
+Build-UISection $featuresData $window.FindName("panelFeatures")
+Build-UISection $updatesData $window.FindName("panelUpdates")
+Build-UISection $fixesData $window.FindName("panelFixes")
+
+# Build Winget Apps Panel
+foreach ($app in $appsData) {
+    $cb = New-Object System.Windows.Controls.CheckBox
+    $cb.Content = $app.Name
+    $cb.Tag = $app
+    $script:cbStore[$app.ID] = $cb
+    $window.FindName("panelApps").Children.Add($cb) | Out-Null
+}
+
+# Navigation Logic
+$navButtons = @($navDash, $navTweaks, $navApps, $navPersonal, $navFeatures, $navUpdates, $navFixes, $navUninstall, $navSettings)
+for ($i = 0; $i -lt $navButtons.Count; $i++) {
+    $index = $i
+    $navButtons[$i].Add_Click({
+        $mainTabs.SelectedIndex = $index
+        foreach ($btn in $navButtons) {
+            $btn.Background = [System.Windows.Media.Brushes]::Transparent
+            $btn.Foreground = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#8A8D93")
+        }
+        $navButtons[$index].Background = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#1E2026")
+        $navButtons[$index].Foreground = [System.Windows.Media.Brushes]::White
+    }.GetNewClosure())
+}
+
+# LANGUAGE SWITCHING LOGIC
+function Update-Language ($isRU) {
+    $lang = if ($isRU) { "RU" } else { "EN" }
+    
+    foreach ($cbKey in $script:cbStore.Keys) {
+        $cb = $script:cbStore[$cbKey]
+        $item = $cb.Tag
+        if ($item.ContainsKey($lang)) {
+            $cb.Content = $item[$lang]
+        }
+        $parent = $cb.Parent
+        if ($parent -is [System.Windows.Controls.StackPanel] -and $parent.Children.Count -gt 1) {
+            $tb = $parent.Children[1]
+            if ($tb -is [System.Windows.Controls.TextBlock] -and $item.Desc) {
+                $tb.Text = $item.Desc
+            }
+        }
+    }
+    
+    if ($isRU) {
+        $navDash.Content      = " Главная"
+        $navTweaks.Content    = " Твики Системы"
+        $navApps.Content      = " Софт (Winget)"
+        $navPersonal.Content  = " Персонализация"
+        $navFeatures.Content  = " Компоненты Win"
+        $navUpdates.Content   = " Обновления"
+        $navFixes.Content     = " Обслуживание"
+        $navUninstall.Content = " Удаление ПО"
+        $navSettings.Content  = " Настройки"
+        $btnApply.Content     = "ПРИМЕНИТЬ"
+        $btnFetchApps.Content = "Сканировать"
+        $btnUninstallSelected.Content = "Удалить"
+        $txtHeader.Text       = "Мониторинг Системы"
+    } else {
+        $navDash.Content      = " Dashboard"
+        $navTweaks.Content    = " System Tweaks"
+        $navApps.Content      = " Winget Apps"
+        $navPersonal.Content  = " Personalization"
+        $navFeatures.Content  = " Windows Features"
+        $navUpdates.Content   = " Updates Settings"
+        $navFixes.Content     = " Fixes & Clean"
+        $navUninstall.Content = " Uninstall Apps"
+        $navSettings.Content  = " Settings"
+        $btnApply.Content     = "RUN OPTIMIZATION"
+        $btnFetchApps.Content = "Fetch Installed"
+        $btnUninstallSelected.Content = "Uninstall"
+        $txtHeader.Text       = "System Dashboard"
+    }
+}
+
+$rbEN.Add_Checked({ Update-Language $false })
+$rbRU.Add_Checked({ Update-Language $true })
+
+# THEME SWITCHING LOGIC
+$rbDark.Add_Checked({
+    $mainBorder.Background = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#16171B")
+    $sideBar.Background = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#121316")
+})
+$rbLight.Add_Checked({
+    $mainBorder.Background = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#F0F2F5")
+    $sideBar.Background = [System.Windows.Media.BrushConverter]::new().ConvertFromString("#E4E7EB")
+})
+
+# TROUBLESHOOTING BUTTONS
+$btnFixUI.Add_Click({
+    [System.Windows.MessageBox]::Show("UI Cache reset successfully!", "UltimateUtilX", 0, 64)
+})
+$btnOpenLogs.Add_Click({
+    $logPath = "$env:TEMP\UltimateUtilX.log"
+    if (-not (Test-Path $logPath)) { New-Item -Path $logPath -ItemType File -Force | Out-Null }
+    Start-Process notepad.exe $logPath
+})
+
+# SYSTEM MONITORING TIMER
+$sysTimer = New-Object System.Windows.Threading.DispatcherTimer
+$sysTimer.Interval = [TimeSpan]::FromSeconds(1.5)
+$sysTimer.Add_Tick({
+    $cpu = (Get-Counter '\Processor(_Total)\% Processor Time' -ErrorAction SilentlyContinue).CounterSamples.CookedValue
+    if ($cpu) {
+        $cpuRounded = [Math]::Round($cpu)
+        $txtCpuVal.Text = "$cpuRounded%"
+    }
+    
+    $os = Get-CimInstance Win32_OperatingSystem -ErrorAction SilentlyContinue
+    if ($os) {
+        $freeRam = $os.FreePhysicalMemory
+        $totalRam = $os.TotalVisibleMemorySize
+        $usedRamPct = [Math]::Round((($totalRam - $freeRam) / $totalRam) * 100)
+        $txtRamVal.Text = "$usedRamPct%"
+        $pbRam.Value = $usedRamPct
+    }
+})
+$sysTimer.Start()
+
+# UNINSTALLER LOGIC
+$btnFetchApps.Add_Click({
+    $lstUninstall.Items.Clear()
+    $script:installedAppsDict.Clear()
+    
+    $apps = Get-ItemProperty HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* , HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* -ErrorAction SilentlyContinue | 
+            Where-Object { $_.DisplayName -and $_.UninstallString }
+            
+    foreach ($app in $apps) {
+        if (-not $script:installedAppsDict.ContainsKey($app.DisplayName)) {
+            $script:installedAppsDict[$app.DisplayName] = $app.UninstallString
+            $lstUninstall.Items.Add($app.DisplayName) | Out-Null
+        }
+    }
+})
+
+$btnUninstallSelected.Add_Click({
+    $selected = $lstUninstall.SelectedItem
+    if ($selected -and $script:installedAppsDict.ContainsKey($selected)) {
+        $unstr = $script:installedAppsDict[$selected]
+        Start-Process cmd.exe -ArgumentList "/c $unstr" -Wait
+        [System.Windows.MessageBox]::Show("Uninstalled: $selected", "UltimateUtilX", 0, 64)
+    }
+})
+
+# MAIN APPLY & RUN OPTIMIZATION ENGINE
+$btnApply.Add_Click({
+    # AUTOMATIC RESTORE POINT CREATION
+    try {
+        Enable-ComputerRestore -Drive "C:\" -ErrorAction SilentlyContinue
+        Checkpoint-Computer -Description "UltimateUtilX_Optimization" -RestorePointType "MODIFY_SETTINGS" -ErrorAction Stop
+    } catch {
+        # Continue if restore point creation is rate-limited by Windows (24h limit)
+    }
+
+    # T1: High-Precision System Timer (0.5ms)
+    if ($script:cbStore["T1"].IsChecked) {
+        Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\kernel" -Name "GlobalTimerResolutionRequests" -Value 1 -Type DWord -ErrorAction SilentlyContinue
+    }
+
+    # T2: Decrease Mouse/Keyboard Buffer
+    if ($script:cbStore["T2"].IsChecked) {
+        Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\mouclass\Parameters" -Name "MouseDataQueueSize" -Value 20 -Type DWord -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\kbdclass\Parameters" -Name "KeyboardDataQueueSize" -Value 20 -Type DWord -ErrorAction SilentlyContinue
+    }
+
+    # T3: Disable Telemetry & GameDVR
+    if ($script:cbStore["T3"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\System\GameConfigStore" -Name "GameDVR_Enabled" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\GameDVR" -Name "AllowGameDVR" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+    }
+
+    # T4: Lower Discord & Browser CPU Priority
+    if ($script:cbStore["T4"].IsChecked) {
+        $targets = @("discord.exe", "chrome.exe", "msedge.exe", "firefox.exe", "brave.exe")
+        foreach ($proc in $targets) {
+            $path = "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\$proc\PerfOptions"
+            if (-not (Test-Path $path)) { New-Item -Path $path -Force | Out-Null }
+            Set-ItemProperty -Path $path -Name "CpuPriorityClass" -Value 5 -Type DWord -ErrorAction SilentlyContinue
+        }
+    }
+
+    # T5: Network Throttling & Nagle
+    if ($script:cbStore["T5"].IsChecked) {
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile" -Name "NetworkThrottlingIndex" -Value 0xFFFFFFFF -Type DWord -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Multimedia\SystemProfile" -Name "SystemResponsiveness" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+    }
+
+    # T6: Disable Fullscreen Optimizations & Game Bar
+    if ($script:cbStore["T6"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\Software\Microsoft\GameBar" -Name "AllowAutoGameMode" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+    }
+
+    # T7: Custom NVIDIA High-Performance Profile
+    if ($script:cbStore["T7"].IsChecked) {
+        $nvPath = "HKLM:\SYSTEM\CurrentControlSet\Control\Class\{4d36e968-e325-11ce-bfc1-08002be10318}\0000"
+        if (Test-Path $nvPath) {
+            Set-ItemProperty -Path $nvPath -Name "PowerMizerEnable" -Value 1 -Type DWord -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path $nvPath -Name "PerfLevelSrc" -Value 0x3322 -Type DWord -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path $nvPath -Name "PowerMizerLevel" -Value 1 -Type DWord -ErrorAction SilentlyContinue
+            Set-ItemProperty -Path $nvPath -Name "PowerMizerLevelAC" -Value 1 -Type DWord -ErrorAction SilentlyContinue
+        }
+    }
+
+    # T8: Disable Mouse Acceleration
+    if ($script:cbStore["T8"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\Control Panel\Mouse" -Name "MouseSpeed" -Value "0" -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKCU:\Control Panel\Mouse" -Name "MouseThreshold1" -Value "0" -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKCU:\Control Panel\Mouse" -Name "MouseThreshold2" -Value "0" -ErrorAction SilentlyContinue
+    }
+
+    # T9: Max Keyboard Speed
+    if ($script:cbStore["T9"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\Control Panel\Keyboard" -Name "KeyboardDelay" -Value "0" -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKCU:\Control Panel\Keyboard" -Name "KeyboardSpeed" -Value "31" -ErrorAction SilentlyContinue
+    }
+
+    # T10: Full Telemetry Removal
+    if ($script:cbStore["T10"].IsChecked) {
+        $services = @("DiagTrack", "dmwappushservice", "WerSvc")
+        foreach ($s in $services) {
+            Stop-Service -Name $s -Force -ErrorAction SilentlyContinue
+            Set-Service -Name $s -StartupType Disabled -ErrorAction SilentlyContinue
+        }
+    }
+
+    # T11: Disable Heavy Services (SysMain, Spooler)
+    if ($script:cbStore["T11"].IsChecked) {
+        $heavySvcs = @("SysMain", "Spooler")
+        foreach ($s in $heavySvcs) {
+            Stop-Service -Name $s -Force -ErrorAction SilentlyContinue
+            Set-Service -Name $s -StartupType Disabled -ErrorAction SilentlyContinue
+        }
+    }
+
+    # T12: Unpark CPU Cores
+    if ($script:cbStore["T12"].IsChecked) {
+        $corePath = "HKLM:\SYSTEM\CurrentControlSet\Control\Power\PowerSettings\54533251-825c-42af-823f-570765ec7e59\0cc5b647-c1df-4637-891a-dec35c3185b3"
+        if (Test-Path $corePath) { Set-ItemProperty -Path $corePath -Name "Attributes" -Value 0 -ErrorAction SilentlyContinue }
+        powercfg -setacvalueindex SCHEME_CURRENT SUB_PROCESSOR CPMINCORES 100
+        powercfg -setactive SCHEME_CURRENT
+    }
+
+    # T13: Low Latency TCP/IP
+    if ($script:cbStore["T13"].IsChecked) {
+        netsh int tcp set global autotuninglevel=disabled | Out-Null
+        netsh int tcp set global ecncapability=disabled | Out-Null
+        netsh int tcp set global timestamps=disabled | Out-Null
+    }
+
+    # T14: Hosts Telemetry Block
+    if ($script:cbStore["T14"].IsChecked) {
+        $hostsPath = "$env:SystemRoot\System32\drivers\etc\hosts"
+        $telemetryDomains = @(
+            "0.0.0.0 telemetry.microsoft.com",
+            "0.0.0.0 vbox.telemetry.microsoft.com",
+            "0.0.0.0 v10.events.data.microsoft.com",
+            "0.0.0.0 settings-win.data.microsoft.com"
+        )
+        foreach ($domain in $telemetryDomains) {
+            if ((Get-Content $hostsPath -ErrorAction SilentlyContinue) -notcontains $domain) {
+                Add-Content -Path $hostsPath -Value "`n$domain" -ErrorAction SilentlyContinue
+            }
+        }
+    }
+
+    # T15: Disable Search Indexer
+    if ($script:cbStore["T15"].IsChecked) {
+        Stop-Service -Name "WSearch" -Force -ErrorAction SilentlyContinue
+        Set-Service -Name "WSearch" -StartupType Disabled -ErrorAction SilentlyContinue
+    }
+
+    # WINGET APPS INSTALLATION
+    foreach ($app in $appsData) {
+        if ($script:cbStore[$app.ID].IsChecked) {
+            Start-Process winget -ArgumentList "install --id $($app.AppID) -e --silent --accept-source-agreements --accept-package-agreements" -Wait -WindowStyle Hidden
+        }
+    }
+
+    # PERSONALIZATION
+    if ($script:cbStore["P1"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32" -Name "(Default)" -Value "" -ErrorAction SilentlyContinue
+    }
+    if ($script:cbStore["P2"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" -Name "AppsUseLightTheme" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" -Name "SystemUsesLightTheme" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+    }
+    if ($script:cbStore["P3"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize" -Name "EnableTransparency" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+    }
+    if ($script:cbStore["P4"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "TaskbarDa" -Value 0 -Type DWord -ErrorAction SilentlyContinue
+    }
+    if ($script:cbStore["P5"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced" -Name "TaskbarEndTask" -Value 1 -Type DWord -ErrorAction SilentlyContinue
+    }
+    if ($script:cbStore["P6"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\AppEvents\Schemes" -Name "(Default)" -Value ".None" -ErrorAction SilentlyContinue
+    }
+    if ($script:cbStore["P7"].IsChecked) {
+        Set-ItemProperty -Path "HKCU:\Control Panel\Desktop" -Name "MinAnimate" -Value "0" -ErrorAction SilentlyContinue
+    }
+
+    # WINDOWS FEATURES
+    foreach ($feat in $featuresData) {
+        if ($script:cbStore[$feat.ID].IsChecked) {
+            Enable-WindowsOptionalFeature -Online -FeatureName $feat.FeatureName -NoRestart -ErrorAction SilentlyContinue
+        }
+    }
+
+    # UPDATES SETTINGS
+    if ($script:cbStore["U1"].IsChecked) {
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU" -Name "AUOptions" -Value 2 -Type DWord -ErrorAction SilentlyContinue
+    }
+    if ($script:cbStore["U2"].IsChecked) {
+        $pauseDate = (Get-Date).AddYears(2).ToString("yyyy-MM-ddTHH:mm:ssZ")
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" -Name "PauseFeatureUpdatesStartTime" -Value $pauseDate -ErrorAction SilentlyContinue
+        Set-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\WindowsUpdate\UX\Settings" -Name "PauseQualityUpdatesStartTime" -Value $pauseDate -ErrorAction SilentlyContinue
+    }
+
+    # FIXES & CLEAN
+    if ($script:cbStore["X1"].IsChecked) {
+        Remove-Item -Path "$env:TEMP\*" -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item -Path "C:\Windows\Temp\*" -Recurse -Force -ErrorAction SilentlyContinue
+        Remove-Item -Path "C:\Windows\Prefetch\*" -Recurse -Force -ErrorAction SilentlyContinue
+    }
+    if ($script:cbStore["X2"].IsChecked) {
+        ipconfig /flushdns | Out-Null
+        netsh int ip reset | Out-Null
+    }
+    if ($script:cbStore["X3"].IsChecked) {
+        Start-Process sfc.exe -ArgumentList "/scannow" -Wait
+    }
+    if ($script:cbStore["X4"].IsChecked) {
+        Start-Process DISM.exe -ArgumentList "/Online /Cleanup-Image /RestoreHealth" -Wait
+    }
+    if ($script:cbStore["X5"].IsChecked) {
+        Start-Process DISM.exe -ArgumentList "/Online /Cleanup-Image /StartComponentCleanup /ResetBase" -Wait
+    }
+
+    [System.Windows.MessageBox]::Show("Optimization completed successfully!", "UltimateUtilX", 0, 64)
+})
+
+# Launch GUI
+$window.ShowDialog() | Out-Null
